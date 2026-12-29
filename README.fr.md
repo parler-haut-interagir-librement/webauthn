@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=e8f0b345af394dbbe834fffc6a6ed1cd9d02a7dc6070205f3577154f86668868 -->
+<!-- phil-dev source-sha256=bbba1f6c77d5d619c22d29881388fa0070f66dc12736e5fe24dcb53b6af18ad8 -->
 # phil/webauthn
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/webauthn/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/webauthn)
 
 **Vérifier les clés d'accès une seule fois, pour tous les paquets de PHIL : clés, CBOR, données client et
 d'authentificateur, signatures et compteurs.**
@@ -19,7 +21,7 @@ sensible prend `phil/webauthn-step-up`.
 
 | Partie | État |
 |---|---|
-| `Verifier` : données client, partie de confiance, utilisateur présent et vérifié, signature et compteur, pour les deux cérémonies | Implémenté et testé |
+| `Verifier` : données client, partie de confiance, utilisateur présent et vérifié, indicateurs de sauvegarde, signature et compteur, pour les deux cérémonies | Implémenté et testé |
 | `PublicKey` : clés ES256, RS256 et EdDSA lues en COSE ou en SPKI, signatures vérifiées | Implémenté et testé |
 | `VerifiedAssertion` : ce qu'une connexion a prouvé, et sa méthode RFC 8176, `hwk` ou `swk` | Implémenté et testé |
 | `Cbor`, `AuthenticatorData`, `ClientData`, `Base64Url` : lecteurs bornés | Implémenté et testé |
@@ -56,6 +58,7 @@ try {
         $challenge,                // the challenge issued, as base64url
         PublicKey::fromCose($passkey->coseKey),
         $passkey->signCount,
+        $passkey->backupEligible,  // the flag BE of the registration, null when it was not kept
     );
 } catch (WebauthnException) {
     // Refuse, with one message whatever failed.
